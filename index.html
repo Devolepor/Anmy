@@ -1,0 +1,2730 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أنيمي وورلد - عالم الأنمي والمانجا</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #007c83;
+            --secondary-color: #000;
+            --accent-color: #ff7aa8;
+            --text-color: #fff;
+            --card-bg: #1a1a1a;
+            --section-spacing: 50px;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --premium-color: #f9a825;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+        
+        /* تصميم شاشة التحميل */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+        
+        .loader {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.2);
+            border-top-color: var(--primary-color);
+            animation: spin 1s infinite linear;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-logo {
+            margin-top: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        /* تصميم الصفحة الترحيبية */
+        #welcome-screen {
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1598520106830-8c45c2035460?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .welcome-content {
+            max-width: 800px;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .welcome-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(0, 124, 131, 0.5);
+        }
+        
+        .welcome-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: var(--text-color);
+        }
+        
+        .welcome-carousel {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .welcome-card {
+            width: 250px;
+            height: 350px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .welcome-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
+        }
+        
+        .welcome-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .welcome-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 20px;
+            color: white;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 124, 131, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .btn-premium {
+            background: var(--premium-color);
+            color: #000;
+            border: 2px solid var(--premium-color);
+        }
+        
+        .btn-premium:hover {
+            background: transparent;
+            color: var(--premium-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(249, 168, 37, 0.4);
+        }
+        
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+            border: 2px solid var(--success-color);
+        }
+        
+        .btn-success:hover {
+            background: transparent;
+            color: var(--success-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+        
+        .btn-danger {
+            background: var(--danger-color);
+            color: white;
+            border: 2px solid var(--danger-color);
+        }
+        
+        .btn-danger:hover {
+            background: transparent;
+            color: var(--danger-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+        }
+        
+        .btn-sm {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* تصميم واجهة تسجيل الدخول */
+        #login-screen, #register-screen {
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1633617477271-d4f351ff7c7a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80') no-repeat center center/cover;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .login-container, .register-container {
+            background: rgba(26, 26, 26, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            animation: slideUp 0.5s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .login-header, .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header h2, .register-header h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .forgot-password {
+            display: block;
+            text-align: left;
+            color: var(--primary-color);
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .login-footer, .register-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .login-footer a, .register-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .login-footer a:hover, .register-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* تصميم الواجهة الرئيسية */
+        #main-app {
+            display: none;
+        }
+        
+        .navbar {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 8px 15px;
+            transition: background 0.3s ease;
+        }
+        
+        .search-box:focus-within {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .search-input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            width: 200px;
+            outline: none;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .user-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .user-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .hero-section {
+            padding: 80px 30px;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1560972550-aba3456b5564?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80') no-repeat center center/cover;
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+        
+        .content-section {
+            padding: var(--section-spacing) 30px;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            position: relative;
+            padding-right: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            bottom: -10px;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .content-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .premium-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--premium-color);
+            color: #000;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+        
+        .card-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .card-info {
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        .card-rating {
+            color: gold;
+        }
+        
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        .card-action-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .card-action-btn:hover {
+            background: var(--primary-color);
+            transform: scale(1.1);
+        }
+        
+        .horizontal-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding: 10px 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary-color) rgba(255, 255, 255, 0.1);
+        }
+        
+        .horizontal-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .horizontal-scroll::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        
+        .horizontal-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .scroll-card {
+            flex: 0 0 auto;
+            width: 250px;
+        }
+        
+        /* تصميم نافذة المشاهدة */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background: var(--card-bg);
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 900px;
+            width: 95%;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 1.5rem;
+            color: white;
+            background: var(--danger-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .modal-header {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .modal-cover {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            filter: brightness(0.7);
+        }
+        
+        .modal-title {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: white;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+        }
+        
+        .modal-actions {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+        }
+        
+        .modal-info {
+            margin-bottom: 20px;
+        }
+        
+        .modal-description {
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .modal-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .detail-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .detail-value {
+            font-weight: bold;
+        }
+        
+        .episodes-list {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .episode-item {
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .episode-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .episode-item:last-child {
+            border-bottom: none;
+        }
+        
+        .episode-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .episode-info {
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* تصميم صفحة الملف الشخصي */
+        #profile-screen {
+            display: none;
+            min-height: 100vh;
+            background: var(--secondary-color);
+        }
+        
+        .profile-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .profile-sidebar {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            height: fit-content;
+        }
+        
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .profile-name {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .profile-email {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 15px;
+        }
+        
+        .profile-plan {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .profile-plan.premium {
+            background: linear-gradient(45deg, var(--premium-color), #ff8a00);
+            color: #000;
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .profile-nav {
+            list-style: none;
+        }
+        
+        .profile-nav li {
+            margin-bottom: 5px;
+        }
+        
+        .profile-nav a {
+            display: block;
+            padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .profile-nav a:hover, .profile-nav a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .profile-nav i {
+            width: 25px;
+            text-align: center;
+            margin-left: 10px;
+        }
+        
+        .profile-content {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+        }
+        
+        .profile-section {
+            display: none;
+        }
+        
+        .profile-section.active {
+            display: block;
+        }
+        
+        .section-heading {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .subscription-plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .plan-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .plan-card.recommended {
+            border-color: var(--premium-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .plan-card.recommended::before {
+            content: 'مُوصى به';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--premium-color);
+            color: #000;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .plan-name {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .plan-price {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .plan-price .period {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .plan-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .plan-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .payment-method {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-method:hover, .payment-method.selected {
+            border-color: var(--primary-color);
+            background: rgba(0, 124, 131, 0.1);
+        }
+        
+        .payment-method i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .payment-form {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        /* قسم "ماذا عنا" */
+        .about-section {
+            padding: var(--section-spacing) 30px;
+            background: var(--card-bg);
+        }
+        
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .about-images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 15px;
+            height: 400px;
+        }
+        
+        .about-image {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .about-image:first-child {
+            grid-column: 1 / 2;
+            grid-row: 1 / 3;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .about-content h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .about-content p {
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .about-stat {
+            text-align: center;
+        }
+        
+        .about-stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .about-stat-label {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* قسم التواصل */
+        .contact-section {
+            padding: var(--section-spacing) 30px;
+        }
+        
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .contact-info {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .contact-methods {
+            list-style: none;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-method i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 124, 131, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+        }
+        
+        .contact-form {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+        }
+        
+        .contact-form h3 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        /* المدونة */
+        .blog-section {
+            padding: var(--section-spacing) 30px;
+            background: var(--card-bg);
+        }
+        
+        .blog-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .blog-posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .blog-post {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .blog-post:hover {
+            transform: translateY(-5px);
+        }
+        
+        .blog-post-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .blog-post-content {
+            padding: 20px;
+        }
+        
+        .blog-post-date {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .blog-post-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .blog-post-excerpt {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .blog-post-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .blog-post-link:hover {
+            text-decoration: underline;
+        }
+        
+        footer {
+            background: var(--card-bg);
+            padding: 50px 30px 20px;
+            margin-top: var(--section-spacing);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .footer-description {
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .footer-heading {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* تصميم لوحة المشرفين */
+        #admin-panel {
+            display: none;
+            min-height: 100vh;
+            background: var(--secondary-color);
+        }
+        
+        .admin-sidebar {
+            width: 250px;
+            background: var(--card-bg);
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            right: 0;
+            padding: 20px 0;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .admin-logo {
+            text-align: center;
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .admin-nav {
+            list-style: none;
+            padding: 0 15px;
+        }
+        
+        .admin-nav li {
+            margin-bottom: 5px;
+        }
+        
+        .admin-nav a {
+            display: block;
+            padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-nav a:hover, .admin-nav a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .admin-nav i {
+            width: 25px;
+            text-align: center;
+            margin-left: 10px;
+        }
+        
+        .admin-content {
+            margin-right: 250px;
+            padding: 20px 30px;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .admin-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+        
+        .stat-title {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .admin-table {
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+        
+        .admin-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .admin-table th, .admin-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .admin-table th {
+            background: rgba(0, 0, 0, 0.3);
+            font-weight: bold;
+        }
+        
+        .admin-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 1200px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .welcome-title {
+                font-size: 2.5rem;
+            }
+            
+            .card-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .admin-sidebar {
+                width: 200px;
+            }
+            
+            .admin-content {
+                margin-right: 200px;
+            }
+            
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .subscription-plans {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .welcome-card {
+                width: 200px;
+                height: 280px;
+            }
+            
+            .admin-sidebar {
+                width: 60px;
+                padding: 10px 0;
+            }
+            
+            .admin-logo span, .admin-nav span {
+                display: none;
+            }
+            
+            .admin-nav i {
+                margin-left: 0;
+                font-size: 1.2rem;
+            }
+            
+            .admin-nav a {
+                text-align: center;
+                padding: 15px 5px;
+            }
+            
+            .admin-content {
+                margin-right: 60px;
+                padding: 15px;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .about-images {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+            
+            .about-image:first-child {
+                grid-column: 1;
+                grid-row: 1;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .welcome-carousel {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .auth-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-methods {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .about-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شاشة التحميل -->
+    <div id="loading-screen">
+        <div class="loader"></div>
+        <div class="loading-logo">أنيمي وورلد</div>
+    </div>
+
+    <!-- الصفحة الترحيبية -->
+    <div id="welcome-screen">
+        <div class="welcome-content">
+            <h1 class="welcome-title">مرحباً بك في عالم الأنمي والمانجا</h1>
+            <p class="welcome-subtitle">استمتع بمشاهدة أفضل مسلسلات الأنمي وقراءة المانجا بأعلى جودة وبدون إعلانات مزعجة</p>
+            
+            <div class="welcome-carousel">
+                <div class="welcome-card">
+                    <img src="https://images.unsplash.com/photo-1633617477271-d4f351ff7c7a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="أنمي 1">
+                    <div class="card-overlay">
+                        <h3>أفضل الأنميات لهذا الموسم</h3>
+                    </div>
+                </div>
+                
+                <div class="welcome-card">
+                    <img src="https://images.unsplash.com/photo-1620961377685-c712c1a18ff1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="مانجا 1">
+                    <div class="card-overlay">
+                        <h3>أحدث إصدارات المانجا</h3>
+                    </div>
+                </div>
+                
+                <div class="welcome-card">
+                    <img src="https://images.unsplash.com/photo-1598520106830-8c45c2035460?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="أنمي فيلم">
+                    <div class="card-overlay">
+                        <h3>أفلام أنمي حصرية</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-primary" onclick="showLogin()">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </a>
+                <a href="#" class="btn btn-outline" onclick="showRegister()">
+                    <i class="fas fa-user-plus"></i> إنشاء حساب جديد
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- واجهة تسجيل الدخول -->
+    <div id="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <h2>تسجيل الدخول</h2>
+                <p>سجل الدخول للوصول إلى حسابك</p>
+            </div>
+            
+            <form>
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" class="form-control" placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" class="form-control" placeholder="أدخل كلمة المرور">
+                </div>
+                
+                <a href="#" class="forgot-password">هل نسيت كلمة المرور؟</a>
+                
+                <button type="button" class="btn btn-primary" style="width: 100%" onclick="login()">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+            </form>
+            
+            <div class="login-footer">
+                ليس لديك حساب؟ <a href="#" onclick="showRegister()">إنشاء حساب جديد</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- واجهة إنشاء حساب -->
+    <div id="register-screen">
+        <div class="register-container">
+            <div class="register-header">
+                <h2>إنشاء حساب جديد</h2>
+                <p>انضم إلى مجتمع أنيمي وورلد</p>
+            </div>
+            
+            <form>
+                <div class="form-group">
+                    <label for="fullname">الاسم الرباعي</label>
+                    <input type="text" id="fullname" class="form-control" placeholder="أدخل اسمك الرباعي">
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-email">البريد الإلكتروني</label>
+                    <input type="email" id="register-email" class="form-control" placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="أدخل رقم هاتفك">
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-password">كلمة المرور</label>
+                    <input type="password" id="register-password" class="form-control" placeholder="أنشئ كلمة مرور قوية">
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm-password">تأكيد كلمة المرور</label>
+                    <input type="password" id="confirm-password" class="form-control" placeholder="أعد إدخال كلمة المرور">
+                </div>
+                
+                <button type="button" class="btn btn-primary" style="width: 100%" onclick="register()">
+                    <i class="fas fa-user-plus"></i> إنشاء حساب
+                </button>
+            </form>
+            
+            <div class="register-footer">
+                لديك حساب بالفعل؟ <a href="#" onclick="showLogin()">تسجيل الدخول</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- الواجهة الرئيسية -->
+    <div id="main-app">
+        <nav class="navbar">
+            <div class="navbar-container">
+                <a href="#" class="logo">
+                    <i class="fas fa-dragon"></i> أنيمي وورلد
+                </a>
+                
+                <div class="nav-links">
+                    <a href="#" class="nav-link">الرئيسية</a>
+                    <a href="#" class="nav-link">الأنمي</a>
+                    <a href="#" class="nav-link">المانجا</a>
+                    <a href="#" class="nav-link">الأفلام</a>
+                    <a href="#" class="nav-link">المدونة</a>
+                    <a href="#" class="nav-link">المجتمع</a>
+                </div>
+                
+                <div class="user-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="search-input" placeholder="ابحث هنا..." oninput="searchContent(this.value)">
+                    </div>
+                    
+                    <div class="user-icon" onclick="showProfile()">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <section class="hero-section">
+            <h1 class="hero-title">استمتع بأفضل محتوى أنمي</h1>
+            <p class="hero-subtitle">تصفح مجموعتنا الضخمة من مسلسلات الأنمي، المانجا، والأفلام بأعلى جودة ودقة. كل ما تحتاجه في مكان واحد!</p>
+            
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-primary" onclick="showContentModal()">
+                    <i class="fas fa-play"></i> ابدأ المشاهدة
+                </a>
+                <a href="#" class="btn btn-outline">
+                    <i class="fas fa-book-open"></i> ابدأ القراءة
+                </a>
+            </div>
+        </section>
+        
+        <section class="content-section">
+            <h2 class="section-title">مضاف حديثاً</h2>
+            
+            <div class="horizontal-scroll">
+                <div class="content-card scroll-card" onclick="showContentModal()">
+                    <span class="premium-badge">مميز</span>
+                    <img src="https://images.unsplash.com/photo-1541562232579-512a21360020?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="أنمي جديد" class="card-img">
+                    <div class="card-body">
+                        <h3 class="card-title">أتاك أون تايتن</h3>
+                        <div class="card-info">
+                            <span>الحلقة 125</span>
+                            <span class="card-rating"><i class="fas fa-star"></i> 9.8</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="card-action-btn" onclick="event.stopPropagation(); addToFavorites()"><i class="fas fa-heart"></i></button>
+                            <button class="card-action-btn" onclick="event.stopPropagation(); shareContent()"><i class="fas fa-share-alt"></i></button>
+                            <button class="card-action-btn" onclick="event.stopPropagation(); downloadContent()"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-card scroll-card" onclick="showContentModal()">
+                    <img src="https://images.unsplash.com/photo-1633617477271-d4f351ff7c7a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="أنمي جديد" class="card-img">
+                    <div class="card-body">
+                        <h3 class="card-title">ون بنش مان</h3>
+                        <div class="card-info">
+                            <span>الحلقة 24</span>
+                            <span class="card-rating"><i class="fas fa-star"></i> 9.5</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="card-action-btn" onclick="event.stopPropagation(); addToFavorites()"><i class="fas fa-heart"></i></button>
+                            <button class="card-action-btn" onclick="event.stopPropagation(); shareContent()"><i class="fas fa-share-alt"></i></button>
+                            <button class="card-action-btn" onclick="event.stopPropagation(); downloadContent()"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-card scroll-card" onclick="showContentModal()">
+                    <span class="premium-badge">مميز</span>
+                    <img src="https://images.unsplash.com/photo-1620961377685-c712c1a18ff1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="مانجا جديد" class="card-img">
+                    <div class="card-body">
+                        <h3 class="card-title">بيرسيرك</h3>
+                        <div class="card-info">
+                            <span>الفصل 367</span>
+                            <span class="card-rating"><i class="fas fa-star"></i> 9.7</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="card-action-btn" onclick="event.stopPropagation(); addToFavorites()"><i class="fas fa-heart"></i></button>
+                            <button class="card-action-btn" onclick="event.stopPropagation(); shareContent()"><i class="fas fa-share-alt"></i></button>
+                            <button class="card-action-btn" onclick="event.stopPropagation(); downloadContent()"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-card scroll-card" onclick="showContentModal()">
+                    <img src="https://images.unsplash.com/photo-1598520106830-8c45c2035460?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="فيلم جديد" class="card-img">
+                    <div class="card-body">
+                        <h3 class="card-title">فاينل فانتسي</h3>
+                        <div class="card-info">
+                            <span>فيلم 2023</span>
+                            <span class="card-rating"><i class="fas fa-star"></i> 9.2</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="card-action-btn" onclick="event.stopPropagation(); addToFavorites()"><i class="fas fa-heart"></i></button>
+                            <button class="card-action-btn" onclick="event.stopPropagation(); shareContent()"><i class="fas fa-share-alt"></i></button>
+                            <button class="card-action-btn" onclick="event.stopPropagation(); downloadContent()"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-card scroll-card" onclick="showContentModal()">
+                    <span class="premium-badge">مميز</span>
+                    <img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="أنمي جديد" class="card-img">
+                    <div class="card-body">
+                        <h3 class="card-title">ناروتو شيبودن</h3>
+                        <div class="card-info">
+                            <span>الحلقة 500</span>
+                            <span class="card-rating"><i class="fas fa-star"></i> 9.6</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="card-action-btn" onclick="event.stopPropagation(); addToFavorites()"><i class="fas fa-heart"></i></button>
+                            <button class="card-action-btn" onclick="event.stopPropagation(); shareContent()"><i class="fas fa-share-alt"></i></button>
+                            <button class="card-action-btn" onclick="event.stopPropagation(); downloadContent()"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="content-section">
+            <h2 class="section-title">الأنميات الشائعة</h2>
+            
+            <div class="card-grid">
+                <div class="content-card" onclick="showContentModal()">
+                    <span class="premium-badge">مميز</span>
+                    <img src="https://images.unsplash.com/photo-1541562232579-512a21360020?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="أنمي 1" class="card-img">
+                    <div class="card-body">
+                        <h3 class="card-title">أتاك أون تايتن</h3>
+                        <div class="card-info">
+                            <span>4 مواسم</span>
+                            <span class="card-rating"><i class="fas fa-star"></i> 9.8</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="card-action-btn" onclick="event.stopPropagation(); addToFavorites()"><i class="fas fa-heart"></i></button>
+                            <button class="card-action-btn" onclick="event.stopPropagation(); shareContent()"><i class="fas fa-share-alt"></i></button>
+                            <button class="card-action-btn" onclick="event.stopPropagation(); downloadContent()"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-card" onclick="showContentModal()">
+                    <img src="https://images.unsplash.com/photo-1633617477271-d4f351ff7c7a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="أنمي 2" class="card-img">
+                    <div class="card-body">
+                        <h3 class="card-title">ون بنش مان</h3>
+                        <div class="card-info">
+                            <span>موسمين</span>
+                            <span class="card-rating"><i class="fas fa-star"></i> 9.5</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="card-action-btn" onclick="event.stopPropagation(); addToFavorites()"><i class="fas fa-heart"></i></button>
+                            <button class="card-action-btn" onclick="event.stopPropagation(); shareContent()"><i class="fas fa-share-alt"></i></button>
+                            <button class="card-action-btn" onclick="event.stopPropagation(); downloadContent()"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-card" onclick="showContentModal()">
+                    <span class="premium-badge">مميز</span>
+                    <img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="أنمي 3" class="card-img">
+                    <div class="card-body">
+                        <h3 class="card-title">ناروتو شيبودن</h3>
+                        <div class="card-info">
+                            <span>10 مواسم</span>
+                            <span class="card-rating"><i class="fas fa-star"></i> 9.6</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="card-action-btn" onclick="event.stopPropagation(); addToFavorites()"><i class="fas fa-heart"></i></button>
+                            <button class="card-action-btn" onclick="event.stopPropagation(); shareContent()"><i class="fas fa-share-alt"></i></button>
+                            <button class="card-action-btn" onclick="event.stopPropagation(); downloadContent()"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-card" onclick="showContentModal()">
+                    <img src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="أنمي 4" class="card-img">
+                    <div class="card-body">
+                        <h3 class="card-title">ديمون سلاير</h3>
+                        <div class="card-info">
+                            <span>3 مواسم</span>
+                            <span class="card-rating"><i class="fas fa-star"></i> 9.7</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="card-action-btn" onclick="event.stopPropagation(); addToFavorites()"><i class="fas fa-heart"></i></button>
+                            <button class="card-action-btn" onclick="event.stopPropagation(); shareContent()"><i class="fas fa-share-alt"></i></button>
+                            <button class="card-action-btn" onclick="event.stopPropagation(); downloadContent()"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- قسم المدونة -->
+        <section class="blog-section">
+            <div class="blog-container">
+                <h2 class="section-title">أحدث المقالات</h2>
+                
+                <div class="blog-posts">
+                    <div class="blog-post">
+                        <img src="https://images.unsplash.com/photo-1541562232579-512a21360020?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="مقال أنمي" class="blog-post-img">
+                        <div class="blog-post-content">
+                            <div class="blog-post-date">15 أكتوبر 2023</div>
+                            <h3 class="blog-post-title">أفضل 10 مسلسلات أنمي في 2023</h3>
+                            <p class="blog-post-excerpt">استعرض معنا قائمة بأفضل مسلسلات الأنمي التي تم إصدارها هذا العام والتي نالت إعجاب الملايين حول العالم...</p>
+                            <a href="#" class="blog-post-link">قراءة المزيد <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="blog-post">
+                        <img src="https://images.unsplash.com/photo-1620961377685-c712c1a18ff1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="مقال مانجا" class="blog-post-img">
+                        <div class="blog-post-content">
+                            <div class="blog-post-date">10 أكتوبر 2023</div>
+                            <h3 class="blog-post-title">كيف تبدأ في قراءة المانجا</h3>
+                            <p class="blog-post-excerpt">دليل المبتدئين للتعرف على عالم المانجا الياباني وكيفية اختيار الأعمال المناسبة للبدء بها...</p>
+                            <a href="#" class="blog-post-link">قراءة المزيد <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="blog-post">
+                        <img src="https://images.unsplash.com/photo-1598520106830-8c45c2035460?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="مقال أفلام" class="blog-post-img">
+                        <div class="blog-post-content">
+                            <div class="blog-post-date">5 أكتوبر 2023</div>
+                            <h3 class="blog-post-title">أفلام الأنمي الأكثر ожидаًا في 2024</h3>
+                            <p class="blog-post-excerpt">تعرف على قائمة بأكثر أفلام الأنمي التي ينتظرها الجمهور في العام القادم والتي تعد بأن تكون الأفضل...</p>
+                            <a href="#" class="blog-post-link">قراءة المزيد <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- قسم "ماذا عنا" -->
+        <section class="about-section">
+            <div class="about-container">
+                <div class="about-images">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1633617477271-d4f351ff7c7a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="عن أنيمي وورلد">
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1620961377685-c712c1a18ff1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="مجتمعنا">
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="محتوى حصري">
+                    </div>
+                </div>
+                
+                <div class="about-content">
+                    <h2>ماذا عن أنيمي وورلد؟</h2>
+                    <p>أنيمي وورلد هي منصة عربية رائدة لمحبي ومشاهدي الأنمي والمانجا. نقدم أحدث وأجود المسلسلات والأفلام والمانجا بدقة عالية وترجمة احترافية. مهمتنا هي توفير تجربة مشاهدة فريدة وممتعة لجميع عشاق الأنمي في العالم العربي.</p>
+                    
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <div class="about-stat-number">10,000+</div>
+                            <div class="about-stat-label">ساعة محتوى</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="about-stat-number">500,000+</div>
+                            <div class="about-stat-label">مستخدم نشط</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="about-stat-number">50+</div>
+                            <div class="about-stat-label">عمل حصري</div>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="btn btn-primary">تعرف علينا أكثر</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- قسم التواصل -->
+        <section class="contact-section">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>تواصل معنا</h3>
+                    
+                    <ul class="contact-methods">
+                        <li class="contact-method">
+                            <i class="fas fa-phone"></i>
+                            <span>+201123961290 (واتساب)</span>
+                        </li>
+                        <li class="contact-method">
+                            <i class="fas fa-envelope"></i>
+                            <span>support@animeworld.com</span>
+                        </li>
+                        <li class="contact-method">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>القاهرة، مصر</span>
+                        </li>
+                    </ul>
+                    
+                    <p>يسعدنا تواصلكم معنا لأي استفسارات أو اقتراحات أو شكاوى. فريق الدعم متاح على مدار الساعة.</p>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>أرسل رسالة</h3>
+                    
+                    <form>
+                        <div class="form-group">
+                            <label for="contact-name">الاسم</label>
+                            <input type="text" id="contact-name" class="form-control" placeholder="أدخل اسمك">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-email">البريد الإلكتروني</label>
+                            <input type="email" id="contact-email" class="form-control" placeholder="أدخل بريدك الإلكتروني">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-subject">الموضوع</label>
+                            <input type="text" id="contact-subject" class="form-control" placeholder="موضوع الرسالة">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-message">الرسالة</label>
+                            <textarea id="contact-message" class="form-control" rows="5" placeholder="اكتب رسالتك هنا"></textarea>
+                        </div>
+                        
+                        <button type="button" class="btn btn-primary" style="width: 100%">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">أنيمي وورلد</div>
+                    <p class="footer-description">أفضل منصة عربية لمشاهدة الأنمي وقراءة المانجا. نحن نقدم أحدث المسلسلات والأفلام بأعلى جودة.</p>
+                </div>
+                
+                <div>
+                    <h3 class="footer-heading">روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#">الأنمي</a></li>
+                        <li><a href="#">المانجا</a></li>
+                        <li><a href="#">الأفلام</a></li>
+                        <li><a href="#">المدونة</a></li>
+                        <li><a href="#">المجتمع</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-heading">الحساب</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showLogin()">تسجيل الدخول</a></li>
+                        <li><a href="#" onclick="showRegister()">إنشاء حساب</a></li>
+                        <li><a href="#" onclick="showProfile()">الملف الشخصي</a></li>
+                        <li><a href="#">المفضلة</a></li>
+                        <li><a href="#">الإعدادات</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-heading">التواصل الاجتماعي</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-facebook"></i> فيسبوك</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> تويتر</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> إنستغرام</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> يوتيوب</a></li>
+                        <li><a href="https://wa.me/201123961290"><i class="fab fa-whatsapp"></i> واتساب</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 أنيمي وورلد. جميع الحقوق محفوظة.
+            </div>
+        </footer>
+    </div>
+
+    <!-- نافذة المشاهدة -->
+    <div id="content-modal" class="modal">
+        <div class="modal-content">
+            <div class="close-modal" onclick="closeModal('content-modal')">
+                <i class="fas fa-times"></i>
+            </div>
+            
+            <div class="modal-header">
+                <img src="https://images.unsplash.com/photo-1541562232579-512a21360020?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="أتاك أون تايتن" class="modal-cover">
+                <h2 class="modal-title">أتاك أون تايتن</h2>
+                
+                <div class="modal-actions">
+                    <button class="btn btn-primary"><i class="fas fa-play"></i> مشاهد الآن</button>
+                    <button class="btn btn-outline" onclick="addToFavorites()"><i class="fas fa-heart"></i> إضافة إلى المفضلة</button>
+                    <button class="btn btn-outline" onclick="shareContent()"><i class="fas fa-share-alt"></i> مشاركة</button>
+                </div>
+            </div>
+            
+            <div class="modal-body">
+                <div class="modal-info">
+                    <p class="modal-description">
+                        في عالم حيث تهدد العمالقة البشرية المتبقية، تقوم مجموعة من الجنود بمحاربة هذه المخلوقات العملاقة للحفاظ على بقاء البشرية. إيرين ييغر وشقيقته بالتبني ميكasa أكرمان وصديقهما armin arlert ينضمون إلى المعركة بعد أن دمر العملاق مدينتهم.
+                    </p>
+                    
+                    <div class="modal-details">
+                        <div class="detail-item">
+                            <span class="detail-label">النوع</span>
+                            <span class="detail-value">أكشن، خيال علمي، دراما</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">الحالة</span>
+                            <span class="detail-value">مكتمل</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">عدد الحلقات</span>
+                            <span class="detail-value">75 حلقة</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">التقييم</span>
+                            <span class="detail-value">9.8 <i class="fas fa-star" style="color: gold"></i></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">الموسم</span>
+                            <span class="detail-value">4 مواسم</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">السنة</span>
+                            <span class="detail-value">2013 - 2023</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="episodes-list">
+                    <h3>قائمة الحلقات</h3>
+                    
+                    <div class="episode-item">
+                        <div class="episode-title">الحلقة 1: إلى خارج الجدار</div>
+                        <div class="episode-info">
+                            <span>45 دقيقة</span>
+                            <span class="card-rating"><i class="fas fa-star"></i> 9.5</span>
+                        </div>
+                    </div>
+                    
+                    <div class="episode-item">
+                        <div class="episode-title">الحلقة 2: يوم ذلك اليوم</div>
+                        <div class="episode-info">
+                            <span>42 دقيقة</span>
+                            <span class="card-rating"><i class="fas fa-star"></i> 9.6</span>
+                        </div>
+                    </div>
+                    
+                    <div class="episode-item">
+                        <div class="episode-title">الحلقة 3: وميض ضوء في اليأس</div>
+                        <div class="episode-info">
+                            <span>44 دقيقة</span>
+                            <span class="card-rating"><i class="fas fa-star"></i> 9.7</span>
+                        </div>
+                    </div>
+                    
+                    <div class="episode-item">
+                        <div class="episode-title">الحلقة 4: ليلة الانهيار</div>
+                        <div class="episode-info">
+                            <span>46 دقيقة</span>
+                            <span class="card-rating"><i class="fas fa-star"></i> 9.8</span>
+                        </div>
+                    </div>
+                    
+                    <div class="episode-item">
+                        <div class="episode-title">الحلقة 5: أول معركة</div>
+                        <div class="episode-info">
+                            <span>43 دقيقة</span>
+                            <span class="card-rating"><i class="fas fa-star"></i> 9.4</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحة الملف الشخصي -->
+    <div id="profile-screen">
+        <div class="profile-container">
+            <div class="profile-sidebar">
+                <div class="profile-header">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1160&q=80" alt="صورة المستخدم" class="profile-avatar">
+                    <h2 class="profile-name">أحمد محمد</h2>
+                    <p class="profile-email">ahmed@example.com</p>
+                    <div class="profile-plan premium">اشتراك مميز</div>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat-box">
+                        <div class="stat-number">24</div>
+                        <div class="stat-label">في قائمة الانتظار</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">136</div>
+                        <div class="stat-label">تم مشاهدتها</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">42</div>
+                        <div class="stat-label">في المفضلة</div>
+                    </div>
+                </div>
+                
+                <ul class="profile-nav">
+                    <li><a href="#" class="active" onclick="switchProfileSection('overview')"><i class="fas fa-user"></i> <span>نظرة عامة</span></a></li>
+                    <li><a href="#" onclick="switchProfileSection('subscription')"><i class="fas fa-crown"></i> <span>الاشتراك</span></a></li>
+                    <li><a href="#" onclick="switchProfileSection('favorites')"><i class="fas fa-heart"></i> <span>المفضلة</span></a></li>
+                    <li><a href="#" onclick="switchProfileSection('history')"><i class="fas fa-history"></i> <span>السجل</span></a></li>
+                    <li><a href="#" onclick="switchProfileSection('settings')"><i class="fas fa-cog"></i> <span>الإعدادات</span></a></li>
+                    <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span>تسجيل الخروج</span></a></li>
+                </ul>
+            </div>
+            
+            <div class="profile-content">
+                <div id="overview-section" class="profile-section active">
+                    <h3 class="section-heading">نظرة عامة</h3>
+                    <p>مرحباً بك في ملفك الشخصي. هنا يمكنك إدارة اشتراكك، وعرض قائمة المحتوى المفضل لديك، وتعديل إعدادات حسابك.</p>
+                    
+                    <div class="stats-grid" style="margin-top: 30px;">
+                        <div class="stat-card">
+                            <i class="fas fa-film fa-2x" style="color: var(--primary-color)"></i>
+                            <div class="stat-number">136</div>
+                            <div class="stat-title">عمل شاهدته</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <i class="fas fa-clock fa-2x" style="color: var(--primary-color)"></i>
+                            <div class="stat-number">204</div>
+                            <div class="stat-title">ساعة مشاهدة</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <i class="fas fa-heart fa-2x" style="color: var(--primary-color)"></i>
+                            <div class="stat-number">42</div>
+                            <div class="stat-title">في المفضلة</div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin: 30px 0 20px;">استمر في المشاهدة</h3>
+                    
+                    <div class="horizontal-scroll">
+                        <div class="content-card scroll-card" onclick="showContentModal()">
+                            <img src="https://images.unsplash.com/photo-1633617477271-d4f351ff7c7a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="أنمي" class="card-img">
+                            <div class="card-body">
+                                <h3 class="card-title">ون بنش مان</h3>
+                                <div class="card-info">
+                                    <span>الحلقة 12</span>
+                                    <span class="card-rating"><i class="fas fa-star"></i> 9.5</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-card scroll-card" onclick="showContentModal()">
+                            <img src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="أنمي" class="card-img">
+                            <div class="card-body">
+                                <h3 class="card-title">ديمون سلاير</h3>
+                                <div class="card-info">
+                                    <span>الحلقة 8</span>
+                                    <span class="card-rating"><i class="fas fa-star"></i> 9.7</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="subscription-section" class="profile-section">
+                    <h3 class="section-heading">خطة الاشتراك</h3>
+                    
+                    <div class="subscription-plans">
+                        <div class="plan-card">
+                            <h3 class="plan-name">الخطة المجانية</h3>
+                            <div class="plan-price">0 <span class="period">/شهر</span></div>
+                            <ul class="plan-features">
+                                <li>مشاهدة محدودة (24 ساعة)</li>
+                                <li>جودة متوسطة (480p)</li>
+                                <li>إعلانات عرضية</li>
+                                <li>لا يمكنك التنزيل</li>
+                            </ul>
+                            <button class="btn btn-outline" style="width: 100%">الخطة الحالية</button>
+                        </div>
+                        
+                        <div class="plan-card recommended">
+                            <h3 class="plan-name">الخطة المميزة</h3>
+                            <div class="plan-price">50 <span class="period">/شهر</span></div>
+                            <ul class="plan-features">
+                                <li>مشاهدة غير محدودة</li>
+                                <li>جودة عالية (1080p)</li>
+                                <li>بدون إعلانات</li>
+                                <li>إمكانية التنزيل</li>
+                                <li>محتوى حصري</li>
+                            </ul>
+                            <button class="btn btn-primary" style="width: 100%">ترقية الآن</button>
+                        </div>
+                        
+                        <div class="plan-card">
+                            <h3 class="plan-name">الخطة السنوية</h3>
+                            <div class="plan-price">500 <span class="period">/سنة</span></div>
+                            <ul class="plan-features">
+                                <li>كل ميزات الخطة المميزة</li>
+                                <li>توفير 17%</li>
+                                <li>دعم优先</li>
+                                <li>هدية حصرية</li>
+                            </ul>
+                            <button class="btn btn-outline" style="width: 100%">اختر هذه الخطة</button>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin: 40px 0 20px;">طريقة الدفع</h3>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-method selected">
+                            <i class="fab fa-cc-visa"></i>
+                            <div>بطاقة ائتمان</div>
+                        </div>
+                        
+                        <div class="payment-method">
+                            <i class="fab fa-paypal"></i>
+                            <div>PayPal</div>
+                        </div>
+                        
+                        <div class="payment-method">
+                            <i class="fas fa-mobile-alt"></i>
+                            <div>الدفع عبر الجوال</div>
+                        </div>
+                        
+                        <div class="payment-method">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <div>حوالة بنكية</div>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-form">
+                        <h3 style="margin-bottom: 20px;">معلومات الدفع</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="card-number">رقم البطاقة</label>
+                                <input type="text" id="card-number" class="form-control" placeholder="1234 5678 9012 3456">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="card-name">اسم صاحب البطاقة</label>
+                                <input type="text" id="card-name" class="form-control" placeholder="كما هو مدون على البطاقة">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="card-expiry">تاريخ الانتهاء</label>
+                                <input type="text" id="card-expiry" class="form-control" placeholder="MM/YY">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="card-cvv">CVV</label>
+                                <input type="text" id="card-cvv" class="form-control" placeholder="123">
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-success" style="width: 100%">دفع الآن</button>
+                    </div>
+                </div>
+                
+                <div id="favorites-section" class="profile-section">
+                    <h3 class="section-heading">قائمة المفضلة</h3>
+                    
+                    <div class="card-grid">
+                        <div class="content-card" onclick="showContentModal()">
+                            <img src="https://images.unsplash.com/photo-1541562232579-512a21360020?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="أنمي" class="card-img">
+                            <div class="card-body">
+                                <h3 class="card-title">أتاك أون تايتن</h3>
+                                <div class="card-info">
+                                    <span>4 مواسم</span>
+                                    <span class="card-rating"><i class="fas fa-star"></i> 9.8</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-card" onclick="showContentModal()">
+                            <img src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="أنمي" class="card-img">
+                            <div class="card-body">
+                                <h3 class="card-title">ديمون سلاير</h3>
+                                <div class="card-info">
+                                    <span>3 مواسم</span>
+                                    <span class="card-rating"><i class="fas fa-star"></i> 9.7</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="history-section" class="profile-section">
+                    <h3 class="section-heading">سجل المشاهدة</h3>
+                    
+                    <div class="admin-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>العنوان</th>
+                                    <th>الحلقة</th>
+                                    <th>التاريخ</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>أتاك أون تايتن</td>
+                                    <td>الحلقة 12</td>
+                                    <td>15 أكتوبر 2023</td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm"><i class="fas fa-play"></i></button>
+                                        <button class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>ون بنش مان</td>
+                                    <td>الحلقة 8</td>
+                                    <td>14 أكتوبر 2023</td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm"><i class="fas fa-play"></i></button>
+                                        <button class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>ديمون سلاير</td>
+                                    <td>الحلقة 5</td>
+                                    <td>13 أكتوبر 2023</td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm"><i class="fas fa-play"></i></button>
+                                        <button class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div id="settings-section" class="profile-section">
+                    <h3 class="section-heading">الإعدادات</h3>
+                    
+                    <div class="form-group">
+                        <label for="settings-language">اللغة</label>
+                        <select id="settings-language" class="form-control">
+                            <option value="ar">العربية</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="settings-quality">جودة الفيديو</label>
+                        <select id="settings-quality" class="form-control">
+                            <option value="auto">تلقائي (موصى به)</option>
+                            <option value="1080">1080p (عالية)</option>
+                            <option value="720">720p (متوسطة)</option>
+                            <option value="480">480p (منخفضة)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="settings-notifications">الإشعارات</label>
+                        <select id="settings-notifications" class="form-control">
+                            <option value="all">جميع الإشعارات</option>
+                            <option value="updates">التحديثات فقط</option>
+                            <option value="none">لا إشعارات</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="settings-autoplay">التشغيل التلقائي</label>
+                        <select id="settings-autoplay" class="form-control">
+                            <option value="on">مفعل</option>
+                            <option value="off">معطل</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-success">حفظ التغييرات</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- لوحة المشرفين -->
+    <div id="admin-panel">
+        <div class="admin-sidebar">
+            <div class="admin-logo">
+                <i class="fas fa-dragon"></i> <span>لوحة التحكم</span>
+            </div>
+            
+            <ul class="admin-nav">
+                <li><a href="#" class="active"><i class="fas fa-tachometer-alt"></i> <span>الإحصائيات</span></a></li>
+                <li><a href="#"><i class="fas fa-film"></i> <span>إدارة الأنمي</span></a></li>
+                <li><a href="#"><i class="fas fa-book"></i> <span>إدارة المانجا</span></a></li>
+                <li><a href="#"><i class="fas fa-users"></i> <span>إدارة المستخدمين</span></a></li>
+                <li><a href="#"><i class="fas fa-comments"></i> <span>التعليقات</span></a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> <span>الإعدادات</span></a></li>
+                <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span>تسجيل الخروج</span></a></li>
+            </ul>
+        </div>
+        
+        <div class="admin-content">
+            <div class="admin-header">
+                <h2 class="admin-title">لوحة التحكم - الإحصائيات</h2>
+                <div class="user-actions">
+                    <div class="user-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-film fa-2x" style="color: var(--primary-color)"></i>
+                    <div class="stat-number">1,245</div>
+                    <div class="stat-title">مسلسل أنمي</div>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-book fa-2x" style="color: var(--primary-color)"></i>
+                    <div class="stat-number">856</div>
+                    <div class="stat-title">مانجا</div>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-users fa-2x" style="color: var(--primary-color)"></i>
+                    <div class="stat-number">24,873</div>
+                    <div class="stat-title">مستخدم</div>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-comment fa-2x" style="color: var(--primary-color)"></i>
+                    <div class="stat-number">56,492</div>
+                    <div class="stat-title">تعليق</div>
+                </div>
+            </div>
+            
+            <h3 style="margin-bottom: 20px;">آخر المسلسلات المضافة</h3>
+            
+            <div class="admin-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>العنوان</th>
+                            <th>النوع</th>
+                            <th>الحلقات</th>
+                            <th>التقييم</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>أتاك أون تايتن</td>
+                            <td>أكشن، خيال علمي</td>
+                            <td>75</td>
+                            <td>9.8</td>
+                            <td>
+                                <button class="btn btn-primary btn-sm"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ون بنش مان</td>
+                            <td>أكشن، كوميدي</td>
+                            <td>24</td>
+                            <td>9.5</td>
+                            <td>
+                                <button class="btn btn-primary btn-sm"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ديمون سلاير</td>
+                            <td>أكشن، فانتازيا</td>
+                            <td>26</td>
+                            <td>9.7</td>
+                            <td>
+                                <button class="btn btn-primary btn-sm"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ناروتو شيبودن</td>
+                            <td>أكشن، مغامرات</td>
+                            <td>500</td>
+                            <td>9.6</td>
+                            <td>
+                                <button class="btn btn-primary btn-sm"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // البيانات والمتغيرات العامة
+        let currentUser = null;
+        let users = [];
+        let content = [];
+        
+        // محاكاة شاشة التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحميل البيانات من ملفات JSON
+            loadUsers();
+            loadContent();
+            
+            setTimeout(function() {
+                document.getElementById('loading-screen').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('loading-screen').style.display = 'none';
+                }, 500);
+            }, 2000);
+        });
+        
+        // وظائف للتحميل من JSON
+        async function loadUsers() {
+            try {
+                // في التطبيق الحقيقي، سيتم جلب البيانات من ملف users.json على GitHub
+                const response = await fetch('https://api.github.com/repos/facebook/react');
+                const data = await response.json();
+                console.log('GitHub Users Data:', data);
+                // يمكن استخدام هذه البيانات في التطبيق
+            } catch (error) {
+                console.error('Error fetching users data:', error);
+                // استخدام بيانات وهمية للعرض
+                users = [
+                    { id: 1, name: "أحمد محمد", email: "ahmed@example.com", password: "123456", plan: "premium", avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1160&q=80" }
+                ];
+            }
+        }
+        
+        async function loadContent() {
+            try {
+                // في التطبيق الحقيقي، سيتم جلب البيانات من ملف content.json على GitHub
+                const response = await fetch('https://api.github.com/repos/facebook/react');
+                const data = await response.json();
+                console.log('GitHub Content Data:', data);
+                // يمكن استخدام هذه البيانات في التطبيق
+            } catch (error) {
+                console.error('Error fetching content data:', error);
+                // استخدام بيانات وهمية للعرض
+                content = [
+                    { id: 1, title: "أتاك أون تايتن", type: "anime", episodes: 75, rating: 9.8, image: "https://images.unsplash.com/photo-1541562232579-512a21360020?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80", isPremium: true },
+                    { id: 2, title: "ون بنش مان", type: "anime", episodes: 24, rating: 9.5, image: "https://images.unsplash.com/photo-1633617477271-d4f351ff7c7a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80", isPremium: false },
+                    { id: 3, title: "بيرسيرك", type: "manga", chapters: 367, rating: 9.7, image: "https://images.unsplash.com/photo-1620961377685-c712c1a18ff1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80", isPremium: true }
+                ];
+            }
+        }
+        
+        // وظائف للتحكم بين الصفحات
+        function showLogin() {
+            document.getElementById('welcome-screen').style.display = 'none';
+            document.getElementById('register-screen').style.display = 'none';
+            document.getElementById('login-screen').style.display = 'flex';
+        }
+        
+        function showRegister() {
+            document.getElementById('welcome-screen').style.display = 'none';
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('register-screen').style.display = 'flex';
+        }
+        
+        function showProfile() {
+            document.getElementById('main-app').style.display = 'none';
+            document.getElementById('profile-screen').style.display = 'block';
+        }
+        
+        function showContentModal() {
+            document.getElementById('content-modal').style.display = 'block';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        function switchProfileSection(sectionId) {
+            // إخفاء جميع الأقسام
+            document.querySelectorAll('.profile-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // إزالة النشط من جميع عناصر القائمة
+            document.querySelectorAll('.profile-nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // إظهار القسم المحدد وإضافة النشط لعنصر القائمة
+            document.getElementById(sectionId + '-section').classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // في التطبيق الحقيقي، سيتم التحقق من بيانات المستخدم من قاعدة البيانات
+            if (email && password) {
+                // استخدام بيانات وهمية للعرض
+                currentUser = users[0];
+                
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-app').style.display = 'block';
+            } else {
+                alert('يرجى ملء جميع الحقول');
+            }
+        }
+        
+        function register() {
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('register-email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            if (password !== confirmPassword) {
+                alert('كلمة المرور غير متطابقة');
+                return;
+            }
+            
+            if (fullname && email && phone && password) {
+                // في التطبيق الحقيقي، سيتم إرسال البيانات إلى الخادم
+                alert('تم إنشاء الحساب بنجاح! يمكنك تسجيل الدخول الآن.');
+                showLogin();
+            } else {
+                alert('يرجى ملء جميع الحقول');
+            }
+        }
+        
+        function logout() {
+            currentUser = null;
+            document.getElementById('main-app').style.display = 'none';
+            document.getElementById('profile-screen').style.display = 'none';
+            document.getElementById('admin-panel').style.display = 'none';
+            document.getElementById('welcome-screen').style.display = 'flex';
+        }
+        
+        function searchContent(query) {
+            if (query.length > 2) {
+                console.log('البحث عن: ', query);
+                // في التطبيق الحقيقي، سيتم البحث في قاعدة البيانات وعرض النتائج
+            }
+        }
+        
+        function addToFavorites() {
+            if (!currentUser) {
+                showLogin();
+                return;
+            }
+            alert('تمت الإضافة إلى المفضلة بنجاح!');
+        }
+        
+        function shareContent() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'أنيمي وورلد',
+                    text: 'تحقق من هذا المحتوى الرائع على أنيمي وورلد',
+                    url: 'https://animeworld.com'
+                })
+                .then(() => console.log('تم المشاركة بنجاح'))
+                .catch(error => console.log('خطأ في المشاركة:', error));
+            } else {
+                alert('المشاركة غير مدعومة في هذا المتصفح. يمكنك نسخ الرابط ومشاركته يدوياً.');
+            }
+        }
+        
+        function downloadContent() {
+            if (!currentUser) {
+                showLogin();
+                return;
+            }
+            
+            if (currentUser.plan !== 'premium') {
+                alert('التنزيل متاح فقط للعملاء المشتركين في الخطة المميزة.');
+                switchProfileSection('subscription');
+                return;
+            }
+            
+            alert('جاري بدء التنزيل...');
+            // في التطبيق الحقيقي، سيتم بدء عملية التنزيل
+        }
+        
+        // إغلاق النوافذ المنبثقة عند النقر خارجها
+        window.onclick = function(event) {
+            const modals = document.getElementsByClassName('modal');
+            for (let i = 0; i < modals.length; i++) {
+                if (event.target == modals[i]) {
+                    modals[i].style.display = 'none';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
